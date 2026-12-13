@@ -1,0 +1,13 @@
+# Salidas de build / cachés
+target/
+web/node_modules/
+web/dist/
+__pycache__/
+*.pyc
+*.pyo
+# Entorno / logs
+.env
+*.log
+
+# Históricos locales de diagnóstico
+/sysstat/

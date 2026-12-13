@@ -1,0 +1,57 @@
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;--bg:#0b141e;--panel:#14212e;--line:#263547;--muted:#94a3b8;--text:#e2e8f0;--accent:#56e0c1;--btn:#203345;--btnborder:#40536a;--axis:#94a3b8;--grid:#334155;background:var(--bg);color:var(--text);font:14px system-ui}
+body.light{color-scheme:light;--bg:#f1f5f9;--panel:#fff;--line:#d5e0e6;--muted:#475569;--text:#14212e;--accent:#56e0c1;--btn:#e2e8f0;--btnborder:#40536a;--axis:#475569;--grid:#d5e0e6}
+header{display:flex;align-items:center;gap:20px;padding:12px 24px;border-bottom:1px solid var(--line)}
+header img{width:210px}
+header span{margin-left:auto;color:var(--accent)}
+main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;padding:20px;align-items:start}
+aside,article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+aside{position:sticky;top:20px;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:none}
+aside::-webkit-scrollbar{display:none}
+aside button{display:block;width:100%;text-align:left;margin:5px 0}
+button,select,input[type=search],input[type=datetime-local]{font:inherit;color:inherit;background:var(--btn);border:1px solid var(--btnborder);border-radius:6px;padding:8px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+aside button.active{background:#1e4b5e;border-color:#38bdf8;color:#eaf7ff}
+summary{padding:10px;color:var(--accent);cursor:pointer}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.toolbar h2{margin-right:auto}
+.toolbar.panels{gap:12px}
+.toggle{display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}
+.toggle input{margin:0}
+.aside-head{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+#filter{width:100%}
+label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+button.off{opacity:.55}
+.spinner{width:14px;height:14px;border:2px solid var(--btnborder);border-top-color:#38bdf8;border-radius:50%;display:inline-block;vertical-align:middle;animation:spin .8s linear infinite}
+.spinner[hidden]{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+#zoom{font-size:12px;color:var(--muted)}
+.panels-label{color:var(--muted);font-size:12px}
+#notice{margin:0;min-height:42px;padding:12px 0;color:var(--muted);font-size:13px}
+#charts{display:grid;grid-template-columns:1fr;gap:12px}
+h3{margin:0 0 12px;font-size:15px;cursor:help}
+.u-legend{font-size:12px;color:var(--muted)}
+.u-legend .u-value{display:inline-block;width:11ch;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.u-legend tr:first-child .u-value{width:18ch}
+.u-select{background:rgba(56,189,248,.22);border:1px solid rgba(56,189,248,.6)}
+.stats{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font-size:12px;color:var(--muted)}
+.stats .stat{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.stats .stat i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.tip{position:fixed;z-index:60;max-width:340px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:12px;line-height:1.35;color:var(--text);box-shadow:0 8px 22px rgba(0,0,0,.4);pointer-events:none}
+.tip[hidden]{display:none}
+#charts .dashboard{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.metric h3{margin:0 0 8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;cursor:help}
+.metric .value{font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.metric .sub{margin-top:10px;font-size:12px;color:var(--muted)}
+.metric.good .value{color:#56e0c1}
+.metric.warn .value{color:#e6b84c}
+.metric.bad .value{color:#ef6b6b}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+body.light aside button.active{background:#bae6fd;border-color:#0284c7;color:#0c4a6e}
+body.light .metric.good .value{color:#087f72}
+body.light .metric.warn .value{color:#a9750b}
+body.light .metric.bad .value{color:#c0392b}
+@media(max-width:700px){main{grid-template-columns:1fr}aside{position:static;max-height:none;overflow:visible}header{flex-wrap:wrap}}
